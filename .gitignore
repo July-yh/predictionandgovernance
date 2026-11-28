@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+/03_data/
+/04_results/
+/runs/
+/02_code/asof_tpe_*/
+*.xlsx
+*.joblib
