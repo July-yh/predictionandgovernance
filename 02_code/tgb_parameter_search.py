@@ -80,8 +80,10 @@ def run_search(panel,builder,study,output,n_trials=24):
         # Replay the same ask/tell sequence from the same seed and cached scores.
         # Keep the interrupted database as evidence; do not reuse its RUNNING trials.
         database.rename(output/f"optuna_interrupted_{datetime.now():%Y%m%dT%H%M%S}.sqlite3")
+    # Optuna formats storage URLs to expand its schema-version placeholder.
+    database_path = database.resolve().as_posix().replace("{", "{{").replace("}", "}}")
     experiment=optuna.create_study(direction="maximize",sampler=sampler,
-        storage="sqlite:///"+database.resolve().as_posix(),study_name="A_S2_tree_search")
+        storage="sqlite:///"+database_path,study_name="A_S2_tree_search")
     for params in initial_configurations()[:n_trials]:
         experiment.enqueue_trial(params)
     records,scores=[],[]
